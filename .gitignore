@@ -3,3 +3,5 @@ Thumbs.db
 .vscode/
 # Raw source material for the project cards (not part of the website)
 assets/Cards-content/
+# Local instructions for Claude Code (kept on my computer only)
+CLAUDE.md
