@@ -88,7 +88,7 @@
   /* 3 full cards + half of the 4th on any screen: (screen - side spaces) / 3.5, between 320px and 500px */
   --card-width: clamp(320px, calc((100vw - 10rem) / 3.5), 500px);
   --card-width-mobile: 78vw;             /* phone: one card + the edge of the next one, a hint to swipe */
-  --card-media-height: min(220px, 18vh); /* smaller image on short screens */
+  --card-media-height: 200px;
   --card-radius: 24px;
   --color-card-bg: #ffffff;
   --color-card-border: rgba(20, 40, 90, 0.12);
@@ -119,13 +119,12 @@
   --carousel-duration: 0.5s;
 
   /* Animated background: two blurred silhouettes on the right */
-  --blob-size: clamp(260px, 32vw, 520px);       /* scales with the screen, within limits */
-  --blob-size-mobile: 240px;
-  --blob-blur: 90px;                            /* more blur = more of a silhouette */
-  --color-blob-main-start: rgba(138, 171, 249, 0.75);
-  --color-blob-main-end: rgba(199, 214, 255, 0.55);
-  --color-blob-second-start: rgba(47, 91, 211, 0.35);
-  --color-blob-second-end: rgba(138, 171, 249, 0.45);
+  --blob-size: clamp(440px, 54vw, 880px);       /* scales with the screen, within limits */
+  --blob-size-mobile: 420px;
+  --color-blob-main-start: rgba(138, 171, 249, 0.5);
+  --color-blob-main-end: rgba(160, 187, 251, 0.3);
+  --color-blob-second-start: rgba(47, 91, 211, 0.2);
+  --color-blob-second-end: rgba(100, 135, 232, 0.12);
   --blob-duration: 30s;                         /* one full trip: slow and calm */
 
   /* Grain: SVG noise written as a "data URI" = no file to download */
@@ -139,7 +138,7 @@
   --color-glass: rgba(255, 255, 255, 0.85);
   --color-glass-border: rgba(255, 255, 255, 0.125);
   --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* x y blur spread color */
-  --glass-blur: 50px;
+  --glass-blur: 12px;           /* a bigger blur makes scrolling slow on phones */
   --glass-radius: 10px;
 
   /* Animations */

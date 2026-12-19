@@ -36,7 +36,25 @@ if (menuButton) {
       menuButton.focus();
     }
   });
+
+  // A tap outside the header closes the menu too
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
 }
+
+
+// ---------------------------------------------------------------
+// PRELOADING: the page is displayed at once, then everything else is
+// downloaded in the background, before the visitor needs it.
+// ---------------------------------------------------------------
+// Page loaded: download the "lazy" images now, so the cards and the
+// photos of the carousel are ready before the visitor reaches them
+window.addEventListener("load", () => {
+  document.querySelectorAll("img[loading='lazy']").forEach((image) => {
+    image.loading = "eager";
+  });
+});
 
 
 // ---------------------------------------------------------------
@@ -166,13 +184,14 @@ const DOC = "assets/pdf/projects/";
 
 // ---------------------------------------------------------------
 // PROJECTS (best project first)
-// images: the first one is the cover of the cards and tiles;
-// the pop-up shows all of them in a carousel.
+// cover: light image (800px wide) for the cards and tiles.
+// images: full-size images, only downloaded in the pop-up carousel.
 // links: buttons at the bottom of the pop-up (the first one is the main button).
 // ---------------------------------------------------------------
 const projects = [
   {
     id: 1,
+    cover: IMG + "sae301-client-website-card.webp",
     images: [
       {
         src: IMG + "sae301-client-website.webp",
@@ -213,6 +232,7 @@ const projects = [
 
   {
     id: 2,
+    cover: IMG + "sae201-product-catalog-card.webp",
     images: [
       {
         src: IMG + "sae201-product-catalog.webp",
@@ -264,6 +284,7 @@ const projects = [
 
   {
     id: 3,
+    cover: IMG + "sae204-dashboard-performance-card.webp",
     images: [
       {
         src: IMG + "sae204-dashboard-performance.webp",
@@ -314,6 +335,7 @@ const projects = [
 
   {
     id: 4,
+    cover: IMG + "portfolio-home-card.webp",
     images: [
       {
         src: IMG + "portfolio-home.webp",
@@ -362,6 +384,7 @@ const projects = [
 
   {
     id: 5,
+    cover: IMG + "sae205-mockup-catalog-card.webp",
     images: [
       {
         src: IMG + "sae205-mockup-catalog.webp",
@@ -450,13 +473,13 @@ if (grid) {
   projects.forEach((project) => {
     const card = addElement(grid, "article", "project-card");
 
-    // Cover image: the first image of the project (if it has one)
+    // Cover image (the alt text is the one of the first image)
     const mediaBox = addElement(card, "div", "project-media");
     if (project.images.length > 0) {
       const image = addElement(mediaBox, "img");
-      image.src = project.images[0].src;
+      image.src = project.cover;
       image.alt = project.images[0].alt;
-      image.loading = "lazy"; // downloaded only when the card gets close to the screen
+      image.loading = "lazy"; // after the rest of the page (see PRELOADING)
     }
 
         // Date and duration
@@ -506,70 +529,33 @@ if (grid) {
 }
 
 // ---------------------------------------------------------------
-// HORIZONTAL SCROLL OF THE PROJECT CARDS (home page only)
-// The section is pinned on screen (CSS sticky) and the vertical
-// scroll inside it moves the cards to the left.
+// ARROWS OF THE PROJECT CARDS (home page only)
+// The row of cards is a native horizontal scroll (see the CSS): the
+// arrows only scroll it by one card, for visitors who use a mouse.
 // ---------------------------------------------------------------
-const section = document.querySelector(".projects-preview");
+if (grid) {
+  const previousCards = document.querySelector(".cards-previous");
+  const nextCards = document.querySelector(".cards-next");
 
-// Number of pixels the cards must travel until the last one is visible
-let distance = 0;
+  const scrollCards = (direction) => {
+    const [first, second] = grid.children;
+    const step = second.offsetLeft - first.offsetLeft; // one card + one gap
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    grid.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
-// Same breakpoint as the CSS: on phones and tablets the cards are swiped
-// natively (CSS scroll snap), so this pinned effect is switched off.
-const smallScreen = window.matchMedia("(max-width: 768px)");
+  // An arrow is disabled when there is nothing left on its side
+  const updateArrows = () => {
+    const end = grid.scrollWidth - grid.clientWidth;
+    previousCards.disabled = grid.scrollLeft <= 1;
+    nextCards.disabled = grid.scrollLeft >= end - 1;
+  };
 
-// Last known screen width: on phones, the address bar that hides/shows
-// fires "resize" (height only) while scrolling. Ignoring it avoids jumps.
-let lastWidth = window.innerWidth;
-
-// Move the cards according to how far we have scrolled inside the section
-const moveCards = () => {
-  if (smallScreen.matches) return; // native swipe on small screens
-
-  // top of the section relative to the top of the screen:
-  // 0 when it reaches the top, then -100, -200... as we keep scrolling
-  const scrolled = -section.getBoundingClientRect().top;
-
-  // never before the first card (0), never after the last one (distance)
-  const progress = Math.min(Math.max(scrolled, 0), distance);
-
-  grid.style.transform = `translateX(-${progress}px)`;
-};
-
-// Measure the cards and give the section the height needed to scroll through them
-const setupHorizontalScroll = () => {
-  lastWidth = window.innerWidth;
-
-  // Small screen: normal section height, no transform (the CSS handles the swipe)
-  if (smallScreen.matches) {
-    section.style.height = "";
-    grid.style.transform = "";
-    return;
-  }
-
-  // full width of the row of cards - visible width
-  // (scrollWidth forgets the right padding, so we add it back:
-  // the last card then stops with the same gap as the first one)
-  const paddingRight = parseFloat(getComputedStyle(grid).paddingRight);
-  distance = Math.max(grid.scrollWidth + paddingRight - grid.clientWidth, 0);
-
-  // one screen to stay pinned + the distance to travel
-  section.style.height = window.innerHeight + distance + "px";
-
-  moveCards();
-};
-
-if (section && grid) {
-  setupHorizontalScroll();
-  window.addEventListener("load", setupHorizontalScroll);   // fonts and images change the widths
-  // new screen width = new distance (a height-only change is the mobile address bar: ignored)
-  window.addEventListener("resize", () => {
-    const touchScreen = window.matchMedia("(pointer: coarse)").matches;
-    if (!touchScreen || window.innerWidth !== lastWidth) setupHorizontalScroll();
-  });
-  smallScreen.addEventListener("change", setupHorizontalScroll); // e.g. a tablet turned sideways
-  window.addEventListener("scroll", moveCards, { passive: true });
+  previousCards.addEventListener("click", () => scrollCards(-1));
+  nextCards.addEventListener("click", () => scrollCards(1));
+  grid.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
 }
 
 
@@ -608,7 +594,7 @@ if (orbitList && techFilter) {
     const media = addElement(tile, "div", "orbit-tile-media");
     if (project.images.length > 0) {
       const image = addElement(media, "img");
-      image.src = project.images[0].src;
+      image.src = project.cover;
       image.alt = ""; // the title just below already describes the link
     }
     addElement(tile, "span", "orbit-tile-date", project.date);
@@ -878,18 +864,18 @@ if (coverflow) {
   // Horizontal position that puts a photo in the center of the strip
   const centerOf = (slide) => slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
 
+  // Measured once (and after a resize), not on every scroll: reading sizes is slow
+  let firstCenter = 0; // scroll position of the first photo
+  let step = 1;        // distance between two photos
+  const measure = () => {
+    firstCenter = centerOf(slides[0]);
+    step = slides[1].offsetLeft - slides[0].offsetLeft;
+  };
+
   // The photo whose center is the closest to the center of the strip
   const findCenteredSlide = () => {
-    let closest = 0;
-    let smallestDistance = Infinity;
-    slides.forEach((slide, index) => {
-      const distance = Math.abs(centerOf(slide) - track.scrollLeft);
-      if (distance < smallestDistance) {
-        smallestDistance = distance;
-        closest = index;
-      }
-    });
-    return closest;
+    const index = Math.round((track.scrollLeft - firstCenter) / step);
+    return Math.max(0, Math.min(index, slides.length - 1));
   };
 
   // Mark the active photo and update everything that depends on it
@@ -910,10 +896,15 @@ if (coverflow) {
     status.textContent = `Photo ${realIndex + 1} of ${total}: ${caption}`;
   };
 
-  // Scroll the strip so that a photo stops in the center
+  // Scroll the strip so that a photo stops in the center. targetIndex remembers
+  // where we are going: 3 quick clicks on an arrow move by 3 photos.
+  let targetIndex = total;
   const goTo = (index, smooth = true) => {
-    const target = slides[Math.max(0, Math.min(index, slides.length - 1))];
-    track.scrollTo({ left: centerOf(target), behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+    targetIndex = Math.max(0, Math.min(index, slides.length - 1));
+    track.scrollTo({
+      left: centerOf(slides[targetIndex]),
+      behavior: smooth && !reduceMotion ? "smooth" : "auto",
+    });
   };
 
   // 2. When the scroll stops on a copy: jump to the real photo, without animation.
@@ -922,26 +913,31 @@ if (coverflow) {
     let jump = 0;
     if (activeIndex < total) jump = total; // on a copy before → real photo
     else if (activeIndex >= total * 2) jump = -total; // on a copy after → real photo
+    targetIndex = activeIndex + jump;
     if (jump === 0) return;
 
     coverflow.classList.add("no-transition"); // the scale effect must not play during the jump
-    const setWidth = slides[total].offsetLeft - slides[0].offsetLeft;
-    track.scrollLeft += jump > 0 ? setWidth : -setWidth;
+    track.scrollLeft += jump * step;
     setActive(activeIndex + jump);
     void coverflow.offsetWidth; // apply the styles now, before transitions come back
     coverflow.classList.remove("no-transition");
   };
 
   // While scrolling: find the centered photo. When the scroll stops: loop back.
+  // "scrollend" waits until the finger has left the screen; browsers that do
+  // not know it use a timer (no scroll for 150 ms = the scroll has stopped).
+  const hasScrollEnd = "onscrollend" in window;
   let stopTimer;
   track.addEventListener("scroll", () => {
     setActive(findCenteredSlide());
+    if (hasScrollEnd) return;
     clearTimeout(stopTimer);
-    stopTimer = setTimeout(loopBack, 150); // no scroll for 150 ms = the scroll has stopped
+    stopTimer = setTimeout(loopBack, 150);
   }, { passive: true });
+  if (hasScrollEnd) track.addEventListener("scrollend", loopBack);
 
-  previousButton.addEventListener("click", () => goTo(activeIndex - 1));
-  nextButton.addEventListener("click", () => goTo(activeIndex + 1));
+  previousButton.addEventListener("click", () => goTo(targetIndex - 1));
+  nextButton.addEventListener("click", () => goTo(targetIndex + 1));
 
   // Click on a side photo (real or copy): bring it to the center
   slides.forEach((slide, index) => {
@@ -954,7 +950,7 @@ if (coverflow) {
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault(); // otherwise the browser scrolls by a few pixels only
-      goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+      goTo(targetIndex + (event.key === "ArrowRight" ? 1 : -1));
     }
   });
 
@@ -964,11 +960,15 @@ if (coverflow) {
   previousButton.hidden = false;
   nextButton.hidden = false;
   coverflow.classList.add("is-ready", "no-transition");
+  measure();
   track.scrollLeft = centerOf(slides[total]);
   setActive(total);
   void coverflow.offsetWidth;
   coverflow.classList.remove("no-transition");
 
   // A new screen size changes the widths: center the active photo again
-  window.addEventListener("resize", () => goTo(activeIndex, false));
+  window.addEventListener("resize", () => {
+    measure();
+    goTo(activeIndex, false);
+  });
 }

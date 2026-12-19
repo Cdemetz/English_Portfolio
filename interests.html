@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Interests and hobbies of Clement Demetz.">
   <title>Interests – Clement Demetz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -40,7 +38,9 @@
 
   <main>
     <section class="interests-hero">
-      <img class="interests-hero-image" src="assets/img/interest/massif-montagneux.webp" width="2000" height="1333"
+      <img class="interests-hero-image" src="assets/img/interest/massif-montagneux.webp"
+        srcset="assets/img/interest/massif-montagneux-1200.webp 1200w, assets/img/interest/massif-montagneux.webp 2000w"
+        sizes="(max-width: 720px) 150vw, 100vw" width="2000" height="1333"
         alt="Snowy peaks glowing pink at sunrise above a dark valley" fetchpriority="high">
       <div class="interests-hero-text">
         <p class="eyebrow"><span aria-hidden="true"></span>Beyond the screen</p>
@@ -79,114 +79,151 @@
         <ul class="coverflow-track" tabindex="0" aria-label="Photos, use the arrow keys to browse">
           <li class="coverflow-slide">
             <figure>
-              <img class="focus-right" src="assets/img/interest/skieur-soleil.webp" width="1600" height="1067"
-                alt="Skier with red-tinted goggles taking a break in the sun, snowy peaks behind" decoding="async">
+              <img src="assets/img/interest/gallery/skieur-soleil-800.webp"
+                srcset="assets/img/interest/gallery/skieur-soleil-600.webp 600w, assets/img/interest/gallery/skieur-soleil-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Skier with red-tinted goggles taking a break in the sun, snowy peaks behind"
+                loading="lazy" decoding="sync">
               <figcaption>Sun break</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/cervin-photo.webp" width="1067" height="1600"
+              <img src="assets/img/interest/gallery/cervin-photo-800.webp"
+                srcset="assets/img/interest/gallery/cervin-photo-600.webp 600w, assets/img/interest/gallery/cervin-photo-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
                 alt="The snowy summit of the Matterhorn against a deep blue sky, framed by pine branches"
-                decoding="async">
+                loading="lazy" decoding="sync">
               <figcaption>Matterhorn</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/surf.webp" width="1600" height="1067"
-                alt="Black-and-white photo of a surfer carving a breaking wave" decoding="async">
+              <img src="assets/img/interest/gallery/surf-800.webp"
+                srcset="assets/img/interest/gallery/surf-600.webp 600w, assets/img/interest/gallery/surf-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Black-and-white photo of a surfer carving a breaking wave"
+                loading="lazy" decoding="sync">
               <figcaption>Carving</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/ski-professionel-figure.webp" width="1600" height="1066"
-                alt="Freestyle skier flipping in mid-air above a snowy slope" loading="lazy" decoding="async">
+              <img src="assets/img/interest/gallery/ski-professionel-figure-800.webp"
+                srcset="assets/img/interest/gallery/ski-professionel-figure-600.webp 600w, assets/img/interest/gallery/ski-professionel-figure-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Freestyle skier flipping in mid-air above a snowy slope"
+                loading="lazy" decoding="sync">
               <figcaption>Freestyle</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/photo-montagne-enneiger.webp" width="1067" height="1600"
-                alt="Last light turning a snowy summit orange at dusk" loading="lazy" decoding="async">
+              <img src="assets/img/interest/gallery/photo-montagne-enneiger-800.webp"
+                srcset="assets/img/interest/gallery/photo-montagne-enneiger-600.webp 600w, assets/img/interest/gallery/photo-montagne-enneiger-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Last light turning a snowy summit orange at dusk"
+                loading="lazy" decoding="sync">
               <figcaption>Last light</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/plage-noiretblanc.webp" width="1600" height="1067"
-                alt="Black-and-white beach with two surfers walking below a dark cliff" loading="lazy"
-                decoding="async">
+              <img src="assets/img/interest/gallery/plage-noiretblanc-800.webp"
+                srcset="assets/img/interest/gallery/plage-noiretblanc-600.webp 600w, assets/img/interest/gallery/plage-noiretblanc-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Black-and-white beach with two surfers walking below a dark cliff"
+                loading="lazy" decoding="sync">
               <figcaption>Low tide</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/skieur-arbres.webp" width="1600" height="1067"
-                alt="Skier holding his skis between two larch trees, snowy mountains behind" loading="lazy"
-                decoding="async">
+              <img src="assets/img/interest/gallery/skieur-arbres-800.webp"
+                srcset="assets/img/interest/gallery/skieur-arbres-600.webp 600w, assets/img/interest/gallery/skieur-arbres-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Skier holding his skis between two larch trees, snowy mountains behind"
+                loading="lazy" decoding="sync">
               <figcaption>Larches</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img class="focus-left" src="assets/img/interest/massif-mont-blanc.webp" width="1600" height="1067"
+              <img src="assets/img/interest/gallery/massif-mont-blanc-800.webp"
+                srcset="assets/img/interest/gallery/massif-mont-blanc-600.webp 600w, assets/img/interest/gallery/massif-mont-blanc-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
                 alt="Black-and-white view of the jagged peaks of the Mont Blanc massif in the clouds, with a drone flying nearby"
-                loading="lazy" decoding="async">
+                loading="lazy" decoding="sync">
               <figcaption>Mont Blanc</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/portrait-surf.webp" width="1067" height="1600"
+              <img src="assets/img/interest/gallery/portrait-surf-800.webp"
+                srcset="assets/img/interest/gallery/portrait-surf-600.webp 600w, assets/img/interest/gallery/portrait-surf-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
                 alt="Black-and-white portrait of a surfer holding his board, another surfer walking on the beach behind"
-                loading="lazy" decoding="async">
+                loading="lazy" decoding="sync">
               <figcaption>Before the session</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/athlete-pro.webp" width="1067" height="1600"
-                alt="Skier in a red jacket and black helmet looking over snowy mountains" loading="lazy"
-                decoding="async">
+              <img src="assets/img/interest/gallery/athlete-pro-800.webp"
+                srcset="assets/img/interest/gallery/athlete-pro-600.webp 600w, assets/img/interest/gallery/athlete-pro-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Skier in a red jacket and black helmet looking over snowy mountains"
+                loading="lazy" decoding="sync">
               <figcaption>Summit view</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/surf-paysage.webp" width="1600" height="1067"
-                alt="Sandy beach and turquoise waves seen through pine branches" loading="lazy" decoding="async">
+              <img src="assets/img/interest/gallery/surf-paysage-800.webp"
+                srcset="assets/img/interest/gallery/surf-paysage-600.webp 600w, assets/img/interest/gallery/surf-paysage-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Sandy beach and turquoise waves seen through pine branches"
+                loading="lazy" decoding="sync">
               <figcaption>Coastline</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/skieur-detail-remontermecaniques.webp" width="1600" height="1067"
-                alt="Skier in an orange jacket and white helmet in front of a chairlift at golden hour" loading="lazy"
-                decoding="async">
+              <img src="assets/img/interest/gallery/skieur-detail-remontermecaniques-800.webp"
+                srcset="assets/img/interest/gallery/skieur-detail-remontermecaniques-600.webp 600w, assets/img/interest/gallery/skieur-detail-remontermecaniques-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Skier in an orange jacket and white helmet in front of a chairlift at golden hour"
+                loading="lazy" decoding="sync">
               <figcaption>Golden hour</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/surf-froid.webp" width="1067" height="1600"
-                alt="Lone surfer walking on a wet beach below a towering cliff, in cold blue light" loading="lazy"
-                decoding="async">
+              <img src="assets/img/interest/gallery/surf-froid-800.webp"
+                srcset="assets/img/interest/gallery/surf-froid-600.webp 600w, assets/img/interest/gallery/surf-froid-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Lone surfer walking on a wet beach below a towering cliff, in cold blue light"
+                loading="lazy" decoding="sync">
               <figcaption>Cold water</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img src="assets/img/interest/ski-composition.webp" width="2086" height="1179"
-                alt="Aerial view of skiers and snowboarders in a snow park" loading="lazy" decoding="async">
+              <img src="assets/img/interest/gallery/ski-composition-800.webp"
+                srcset="assets/img/interest/gallery/ski-composition-600.webp 600w, assets/img/interest/gallery/ski-composition-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Aerial view of skiers and snowboarders in a snow park"
+                loading="lazy" decoding="sync">
               <figcaption>Snow park</figcaption>
             </figure>
           </li>
           <li class="coverflow-slide">
             <figure>
-              <img class="focus-right" src="assets/img/interest/bateau.webp" width="1600" height="1067"
-                alt="Man laughing on a boat at sunset, with waves behind him" loading="lazy" decoding="async">
+              <img src="assets/img/interest/gallery/bateau-800.webp"
+                srcset="assets/img/interest/gallery/bateau-600.webp 600w, assets/img/interest/gallery/bateau-800.webp 800w"
+                sizes="(min-width: 768px) min(34vw, 380px), min(72vw, 300px)" width="800" height="1067"
+                alt="Man laughing on a boat at sunset, with waves behind him"
+                loading="lazy" decoding="sync">
               <figcaption>Sunset ride</figcaption>
             </figure>
           </li>

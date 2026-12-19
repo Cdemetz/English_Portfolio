@@ -6,11 +6,23 @@
 # so this file never breaks the site on a server that does not allow it.
 <IfModule mod_headers.c>
 
-  # Pages, styles, scripts and the CV: the browser keeps a copy, but always
-  # asks the server first if the file has changed. If it has not, the server
-  # answers "304 Not Modified" in a few bytes, so the site stays fast.
-  <FilesMatch "\.(html|css|js|pdf)$">
+  # Pages and PDF files: the browser keeps a copy, but always asks the server
+  # first if the file has changed. If it has not, the server answers
+  # "304 Not Modified" in a few bytes.
+  <FilesMatch "\.(html|pdf)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Styles and scripts: reused for 10 minutes without asking the server, so
+  # going from one page to another is fast. After an update, the new version
+  # is visible within 10 minutes (or at once with Ctrl + F5).
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+
+  # The font never changes: kept for one year.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
   # Images and icons rarely change: kept for 7 days (604800 seconds).

@@ -1,6 +1,16 @@
 /* Global styles applied to the whole site:
    base HTML elements (body, headings, paragraphs, links...) and general layout. */
 
+/* Inter font, stored with the site: one single file for every weight,
+   and no request to another website before the text can be displayed */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap; /* the text is readable at once, even before the font arrives */
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
 *,
 *::before,
 *::after {
@@ -37,13 +47,11 @@ main {
 
 /* ---------- Animated background: two blurred silhouettes on the right ----------
    Pure CSS, nothing to download.
-   - Each shape is an irregular "pebble": border-radius with 8 different
-     values gives a lopsided shape instead of a circle.
-   - A strong blur turns it into a soft silhouette: we feel a shape,
-     we do not really see its outline.
-   - The shapes drift AND turn slowly on themselves: since they are not
-     round, the rotation makes their silhouette seem to change.
-   - Only "transform" is animated: the browser blurs the shape once,
+   - Each shape is a gradient that fades to transparent, so its edges are
+     soft without any blur filter (a big blur is slow on phones).
+   - The shapes drift AND turn slowly on themselves: since they are oval,
+     the rotation makes their silhouette seem to change.
+   - Only "transform" is animated: the browser draws the shape once,
      then just moves it, so it stays light and smooth.
    - Both shapes stay on the RIGHT side: the text is on the left. */
 
@@ -70,23 +78,20 @@ main {
   top: 0;
   left: 0;
   translate: -50% -50%; /* the animation then moves the CENTER of the shape */
-  filter: blur(var(--blob-blur));
   will-change: transform; /* tells the browser to prepare the animation */
 }
 
 .blob-main {
   width: var(--blob-size);
   aspect-ratio: 1.2; /* a bit wider than tall */
-  border-radius: 62% 38% 46% 54% / 48% 62% 38% 52%; /* lopsided pebble */
-  background: linear-gradient(135deg, var(--color-blob-main-start), var(--color-blob-main-end));
+  background: radial-gradient(closest-side, var(--color-blob-main-start), var(--color-blob-main-end) 50%, transparent);
   animation: blob-drift-main var(--blob-duration) ease-in-out infinite;
 }
 
 .blob-second {
   width: calc(var(--blob-size) * 0.75);
   aspect-ratio: 0.85; /* a bit taller than wide */
-  border-radius: 40% 60% 65% 35% / 55% 40% 60% 45%; /* another pebble */
-  background: linear-gradient(200deg, var(--color-blob-second-start), var(--color-blob-second-end));
+  background: radial-gradient(closest-side, var(--color-blob-second-start), var(--color-blob-second-end) 50%, transparent);
   animation: blob-drift-second calc(var(--blob-duration) * 1.3) ease-in-out infinite;
 }
 
@@ -120,6 +125,10 @@ main {
 
   .background-blobs {
     opacity: 0.6;
+  }
+
+  .background-blobs::after {
+    display: none; /* no grain: invisible on a phone, but slow to draw */
   }
 }
 

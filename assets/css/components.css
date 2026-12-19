@@ -46,7 +46,7 @@ header.nav-open {
     flex-shrink: 0;
     width: var(--logo-size);
     height: var(--logo-size);
-    background-image: url("../img/logo-clement-demetz.png");
+    background-image: url("../img/logo-clement-demetz-150.webp");
     background-size: cover;
     background-position: center;
     border-radius: var(--glass-radius);
@@ -208,10 +208,13 @@ header.nav-open .menu-icon::after {
         padding: var(--space-md);
         border: 1px solid var(--color-line);
         border-radius: var(--radius-panel);
-        background-color: var(--color-glass);
+        background-color: var(--color-white); /* opaque: the page behind must not show through the links */
         box-shadow: var(--card-shadow);
-        -webkit-backdrop-filter: blur(var(--glass-blur));
-        backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .nav-links a {
+        padding: var(--space-md); /* big enough for a finger */
+        font-size: var(--font-size-md);
     }
 
     header.nav-open .nav-links {
@@ -541,7 +544,7 @@ h1 span,
 .js .reveal {
     /* only a short slide up: the content is never invisible, even for an instant */
     transform: translateY(var(--space-md));
-    transition: transform 0.9s var(--transition-ease);
+    transition: transform 0.5s var(--transition-ease);
 }
 
 .js .reveal.is-visible {
@@ -582,6 +585,7 @@ h1 span,
 .hero {
     position: relative;
     min-height: calc(100vh - var(--header-height) - var(--header-top));
+    min-height: calc(100svh - var(--header-height) - var(--header-top)); /* phones: the part really visible under the address bar */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -637,11 +641,28 @@ h1 span,
 
 /* ---------- Project cards ---------- */
 
-/* The row of cards: all cards side by side on one line */
+/* The row of cards: all cards side by side on one line. It is a real
+   horizontal scroll: finger, trackpad and keyboard work natively, and the
+   cards stop neatly on the page margin (scroll snap). */
 .projects-preview-grid {
+    position: relative; /* keeps the hidden screen-reader texts of the cards inside the row (no page overflow) */
     display: flex;
     gap: var(--space-lg);
-    padding: var(--space-md) var(--space-xl);
+    padding: var(--space-md) var(--page-gutter) var(--space-xl); /* bottom: room for the shadow of the cards */
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-gutter); /* the snapped card keeps the page margin */
+    overscroll-behavior-x: contain;            /* a swipe never triggers "back" in the browser */
+    scrollbar-width: none;                     /* Firefox: hide the scrollbar */
+}
+
+.projects-preview-grid::-webkit-scrollbar {
+    display: none; /* Chrome and Safari: hide the scrollbar */
+}
+
+.project-card,
+.projects-view-all {
+    scroll-snap-align: start;
 }
 
 .project-card {
@@ -792,55 +813,72 @@ h1 span,
     padding: 0 var(--page-gutter) var(--space-md);
 }
 
-.projects-preview-content .section-title {
-    font-size: clamp(2rem, 3.6vw, 3.25rem); /* a bit smaller: the cards must fit on screen */
+/* Link and arrows, on the right of the title */
+.projects-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
 }
 
-.projects-preview-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;      /* exactly one screen high */
-  padding-top: var(--space-xl); /* room for the sticky header above the title */
-  overflow: hidden;   /* hides the cards outside the screen (and the horizontal scrollbar) */
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center; /* "safe": if it does not fit, keep the title visible */
+.cards-arrows {
+    display: flex;
+    gap: var(--space-sm);
 }
 
-/* Phones and tablets: no pinned section. The row of cards becomes a real
-   horizontal scroll that the finger swipes directly (smooth and native),
-   and each card stops neatly at the left edge (scroll snap). */
+html:not(.js) .cards-arrows {
+    display: none; /* useless without JavaScript */
+}
+
+.cards-arrow {
+    display: grid;
+    place-items: center;
+    width: var(--coverflow-arrow-size);
+    height: var(--coverflow-arrow-size);
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--transition-duration) var(--transition-ease),
+        color var(--transition-duration) var(--transition-ease),
+        opacity var(--transition-duration) var(--transition-ease);
+}
+
+.cards-arrow:hover,
+.cards-arrow:focus-visible {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+}
+
+/* First or last card reached */
+.cards-arrow:disabled {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    opacity: 0.35;
+    cursor: default;
+}
+
+.projects-preview {
+    padding-top: var(--space-xl);
+}
+
+/* Phones and tablets: the finger swipes the cards, one at a time */
 @media (max-width: 768px) {
-    .projects-preview-sticky {
-        position: static;
-        height: auto;
-        overflow: visible;
-        padding-top: var(--space-xl);
-    }
-
     .projects-preview-content {
         flex-direction: column;
         align-items: flex-start;
     }
 
+    .cards-arrows {
+        display: none;
+    }
+
     .projects-preview-grid {
-        position: relative; /* keeps the hidden screen-reader texts of the cards inside the row (no page overflow) */
-        overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-padding-inline: var(--page-gutter); /* the snapped card keeps the page margin */
-        overscroll-behavior-x: contain;            /* a swipe never triggers "back" in the browser */
-        scrollbar-width: none;                     /* Firefox: hide the scrollbar */
         gap: var(--space-md);
-        padding: var(--space-md) var(--page-gutter) var(--space-lg);
-    }
-
-    .projects-preview-grid::-webkit-scrollbar {
-        display: none; /* Chrome and Safari: hide the scrollbar */
-    }
-
-    .project-card,
-    .projects-view-all {
-        scroll-snap-align: start;
+        padding-bottom: var(--space-lg);
     }
 
     .project-card {
@@ -2166,15 +2204,6 @@ html:not(.js) .skill-bar-fill {
     user-select: none;
 }
 
-/* Where to crop landscape photos (the subject is not always centered) */
-.coverflow-slide img.focus-left {
-    object-position: 30% 50%;
-}
-
-.coverflow-slide img.focus-right {
-    object-position: 72% 50%;
-}
-
 /* Big word on the photo, on a dark gradient so it stays readable */
 .coverflow-slide figcaption {
     position: absolute;
@@ -2230,8 +2259,6 @@ html:not(.js) .skill-bar-fill {
     color: var(--color-ink);
     cursor: pointer;
     translate: 0 -50%;
-    -webkit-backdrop-filter: blur(var(--space-sm));
-    backdrop-filter: blur(var(--space-sm));
     transition: background-color var(--transition-duration) var(--transition-ease),
         color var(--transition-duration) var(--transition-ease),
         opacity var(--transition-duration) var(--transition-ease);
@@ -2239,6 +2266,14 @@ html:not(.js) .skill-bar-fill {
 
 .coverflow-arrow[hidden] {
     display: none; /* "display: grid" above would otherwise beat the hidden attribute */
+}
+
+/* Phones: the finger swipes the photos. The arrows would cover the edges
+   of the photo and block a swipe that starts there. */
+@media (max-width: 767px) {
+    .coverflow-arrow {
+        display: none;
+    }
 }
 
 .coverflow-arrow:hover,
@@ -2596,5 +2631,11 @@ html:not(.js) .skill-bar-fill {
 
     .contact-form {
         padding: var(--space-lg);
+    }
+
+    /* iPhones zoom into the page when a field has a text smaller than 16px */
+    .field input,
+    .field textarea {
+        font-size: var(--font-size-md);
     }
 }
