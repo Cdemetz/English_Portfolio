@@ -1,42 +1,12 @@
-# Browser cache rules for the website (read by the Apache / LiteSpeed server
-# of Hostinger and OVH). Goal: visitors always get the latest version after
-# an update, without slowing down the site.
-
-# <IfModule>: the rules only apply if the server can send these headers,
-# so this file never breaks the site on a server that does not allow it.
-<IfModule mod_headers.c>
-
-  # Pages and PDF files: the browser keeps a copy, but always asks the server
-  # first if the file has changed. If it has not, the server answers
-  # "304 Not Modified" in a few bytes.
-  <FilesMatch "\.(html|pdf)$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
-
-  # Styles and scripts: reused for 10 minutes without asking the server, so
-  # going from one page to another is fast. After an update, the new version
-  # is visible within 10 minutes (or at once with Ctrl + F5).
-  <FilesMatch "\.(css|js)$">
-    Header set Cache-Control "public, max-age=600"
-  </FilesMatch>
-
-  # The font never changes: kept for one year.
-  <FilesMatch "\.woff2$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
-
-  # Images and icons rarely change: kept for 7 days (604800 seconds).
-  # To update an image immediately, give the new file a new name.
-  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico)$">
-    Header set Cache-Control "public, max-age=604800"
-  </FilesMatch>
-
+# The hosting serves the whole project folder, but visitors must only reach the
+# "public" folder: every request is sent there. The rest of the project (code,
+# settings, Markdown files...) cannot be opened from the website.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# Project files that visitors do not need (CLAUDE.md, README.md, .gitignore...):
-# they stay in the repository, but the website answers "403 Forbidden".
-<IfModule mod_authz_core.c>
-  <FilesMatch "(^\.|\.md$)">
-    Require all denied
-  </FilesMatch>
+# Without this module nothing would be protected: better to block everything.
+<IfModule !mod_rewrite.c>
+  Require all denied
 </IfModule>
