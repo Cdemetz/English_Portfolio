@@ -1,0 +1,39 @@
+# Runs on GitHub after each push on "main":
+#   1. runs the tests: if one fails, everything stops and the site does not change;
+#   2. puts the site and its PHP libraries (vendor folder) on the "production"
+#      branch, the one the hosting puts online.
+# Never edit the "production" branch by hand.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # allowed to push the "production" branch
+
+concurrency:
+  group: deploy # one deployment at a time
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+
+      - name: Run the tests
+        run: |
+          composer install --no-interaction --no-progress
+          php artisan test
+
+      - name: Keep only what the website needs
+        run: composer install --no-dev --no-interaction --no-progress
+
+      - name: Publish on the production branch
+        run: bash .github/publish.sh

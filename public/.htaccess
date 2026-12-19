@@ -1,0 +1,43 @@
+# ---------- Laravel ----------
+<IfModule mod_rewrite.c>
+  <IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+  </IfModule>
+
+  RewriteEngine On
+
+  # /about/ → /about. THE_REQUEST is the address asked by the visitor (REQUEST_URI
+  # would contain the "public" folder added by the .htaccess of the project).
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{THE_REQUEST} \s(/[^\s?/][^\s?]*)/[\s?]
+  RewriteRule ^ %1 [L,R=301]
+
+  # Everything that is not a real file goes to Laravel
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---------- Browser cache ----------
+# <IfModule>: the rules only apply if the server can send these headers.
+# The pages made by Laravel have their own rule in routes/web.php.
+<IfModule mod_headers.c>
+
+  # PDF files: the browser keeps a copy, but always asks if it has changed.
+  <FilesMatch "\.pdf$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Styles, scripts and font: kept for one year. Their address changes with
+  # each update (?v=..., see AppServiceProvider), so visitors get it at once.
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images rarely change: kept for 7 days (604800 seconds).
+  # To update an image immediately, give the new file a new name.
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+</IfModule>
