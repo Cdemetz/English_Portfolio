@@ -4,68 +4,28 @@ Instructions pour Claude Code sur ce dépôt.
 
 ## Le projet
 
-Site CV et portfolio personnel de Clément Demetz, réalisé pour le module **R3.12 (anglais)** à l'**IUT d'Annecy**.
-C'est un projet universitaire : le code doit rester simple, lisible et facile à expliquer à un enseignant.
+Site CV et portfolio personnel de Clément Demetz, en ligne sur **clement-demetz.com**. Il s'adresse surtout aux recruteurs, en France et à l'étranger.
 
-## Consignes du devoir (R3.12)
+Il a été créé pour un module d'anglais de l'IUT d'Annecy. L'évaluation est passée : **les consignes du cours ne s'appliquent plus**, le contenu, le design et la technique sont libres.
 
-Source : diaporama du cours R3.12, parties 5 « Website + Portfolio » et 6 « Evaluation ». Ces consignes passent avant les préférences de design.
+## Mise en ligne
 
-- **Rendu : fin de la semaine 48** (entre le 23 et le 29 novembre 2026, jour exact à confirmer).
-- **Dépôt :** dossier `~/public_html/portfolio` sur le serveur OVH de l'IUT. Le site est servi depuis un sous-dossier : tous les liens et chemins doivent être **relatifs** (jamais de `/` au début).
-- **Technique évaluée :** CSS + JS. Pas de CMS ni de framework back.
-
-### Partie 1 – Resume : contenu obligatoire
-
-Tout le contenu du CV PDF doit se retrouver sur le site, pas forcément dans le même ordre ni avec les mêmes rubriques :
-- nom, phrase courte qui dit qui je suis, « About me », photo (facultative) ;
-- tech skills, soft skills, langues avec leur niveau ;
-- expériences de la plus récente à la plus ancienne : entreprise + ville/pays, missions, compétences acquises ; les SAÉ en font partie ;
-- formation : citer le diplôme français puis son équivalence (BUT = « Bachelor's Degree of Technology » ; Bac = « French Baccalaureate » + explication, car il n'a pas d'équivalent exact) ;
-- 2 références ;
-- loisirs / centres d'intérêt / blog ;
-- une boîte « contact me » ou les coordonnées ;
-- liens vers GitHub, LinkedIn et les autres profils actifs ;
-- un accès rapide au portfolio depuis l'accueil ;
-- **bouton CV PDF obligatoire** : il **affiche** d'abord le PDF (rangé dans `assets/cv/`) dans le navigateur, puis permet de le télécharger.
-
-### Partie 2 – Portfolio (page Work)
-
-- Les projets sont présentés **différemment des expériences** : tuiles avec image, détails dans une fenêtre pop-up.
-- Pour chaque projet : date, contexte, ce que j'ai fait personnellement, type de travail (université / équipe / perso), technologies, organisation du projet, capture d'écran et/ou lien.
-- **Projets obligatoires :** ce site lui-même (avec ses infos techniques) et le projet universitaire de BUT2 présenté comme étude de cas.
-- Les meilleurs projets en premier (pas forcément dans l'ordre chronologique). Les projets non terminés, perso ou non rémunérés sont acceptés.
-- **Filtre par technologie** : c'est ce qui donne les 3 points (une simple rubrique « technos » = 2 pts, des technos citées seulement dans le texte = 1 pt).
-
-### Grille d'évaluation (/40)
-
-| Critère | Points |
-|---|---|
-| Présentation générale, contenu, boîte « contact me », qualité de l'anglais | 10 |
-| CV PDF corrigé et optimal | 5 |
-| Ergonomie du site | 5 |
-| Graphisme | 5 |
-| Portfolio : technologies (filtre 3 / rubrique 2 / dans le texte 1) | 3 |
-| Portfolio : date, contexte et présentation des projets | 3 |
-| Expériences et projets en 2 parties distinctes | 2 |
-| Portfolio : ce site + projet BUT2 en étude de cas | 2 |
-| Portfolio : type de travail (université, équipe, perso…) | 2 |
-| Portfolio : captures d'écran / liens | 2 |
-| Bouton CV PDF (afficher avant de télécharger) | 1 |
+- Hébergement : Hostinger. **Chaque push sur `main` met le site en ligne automatiquement** : vérifier avant de pousser, et ne pousser que si je le demande.
+- Le cache est réglé dans `.htaccess` : CSS et JS gardés 10 minutes, images 7 jours. Pour remplacer une image, donner un nouveau nom au fichier.
 
 ## Langues
 
-- **Contenu du site : en anglais** (textes, titres, boutons, attributs `alt`, `<title>`, métadonnées). C'est un cours d'anglais : soigner l'orthographe et la grammaire. La qualité de l'anglais est notée.
+- **Contenu du site : en anglais** (textes, titres, boutons, attributs `alt`, `<title>`, métadonnées). Soigner l'orthographe et la grammaire.
 - **Ponctuation anglaise : pas d'espace avant `? ; : !`.**
 - **Messages de commit et commentaires dans le code : en anglais**, par cohérence avec le reste du projet.
 - **Échanges avec moi : en français.**
 
 ## Stack technique
 
-- HTML5, CSS3 et JavaScript vanilla uniquement.
-- **Pas** de framework (React, Vue, Bootstrap, Tailwind…), **pas** de CMS, **pas** de build (npm, bundler, préprocesseur).
-- Le site doit fonctionner en ouvrant simplement `index.html` dans un navigateur, et une fois déposé dans un sous-dossier du serveur OVH (chemins relatifs uniquement).
-- Pas de dépendance externe sans me demander (une police Google Fonts est acceptable si je la valide).
+- Aujourd'hui : HTML5, CSS3 et JavaScript vanilla, sans framework ni build.
+- Ce n'est plus une obligation : un framework (Laravel par exemple), un CMS ou un outil de build peuvent être proposés s'ils apportent un vrai gain. Me demander avant d'en ajouter un.
+- Tant que le site reste statique : il doit fonctionner en ouvrant simplement `index.html`, donc chemins **relatifs** uniquement (jamais de `/` au début).
+- Pas de dépendance externe sans me demander. La police Inter est hébergée avec le site.
 
 ## Structure
 
@@ -81,8 +41,10 @@ assets/
   css/base.css        Reset, typographie, styles globaux, mise en page
   css/components.css  Composants réutilisables (header, nav, boutons, cartes, footer…)
   js/main.js          Tout le JavaScript du site
-  img/                Images
-  cv/                 CV téléchargeable (PDF)
+  fonts/              Police Inter
+  img/                Images (about, interest, projects)
+  pdf/cv/             CV (PDF)
+  pdf/projects/       Documents des projets (PDF)
 ```
 
 Ordre de chargement des CSS dans chaque page : `variables.css`, puis `base.css`, puis `components.css`.
@@ -97,7 +59,7 @@ Ordre de chargement des CSS dans chaque page : `variables.css`, puis `base.css`,
 
 ### CSS
 - Aucune couleur, taille de police ou espacement « en dur » : utiliser les variables de `variables.css`.
-- Approche desktop-first (le site sera évalué sur ordinateur) : styles écrits d'abord pour grand écran, puis adaptés aux écrans plus petits avec des media queries `max-width`.
+- Approche desktop-first : styles écrits d'abord pour grand écran, puis adaptés aux écrans plus petits avec des media queries `max-width`.
 - Noms de classes clairs en anglais et en kebab-case (ex. `project-card`, `site-header`).
 - Pas de `!important` sauf cas justifié.
 
@@ -111,11 +73,14 @@ Ordre de chargement des CSS dans chaque page : `variables.css`, puis `base.css`,
 
 ### Images
 - Formats web légers (WebP ou JPG compressé), noms de fichiers en minuscules sans espaces ni accents.
+- Afficher des images à la bonne taille, pas les originaux :
+  - galerie Interests : deux versions recadrées en 3:4 dans `img/interest/gallery/`, `nom-600.webp` et `nom-800.webp` ;
+  - projets : une couverture légère `nom-card.webp` (800 px de large), indiquée dans `cover` dans `main.js`.
 
 ## Façon de travailler
 
 - Faire des changements ciblés : ne pas réécrire ce qui n'est pas concerné par la demande.
 - Avant d'ajouter une nouvelle page, une bibliothèque ou de changer la structure, me demander.
 - Ne jamais inventer d'informations personnelles (expériences, diplômes, dates, coordonnées) : utiliser un texte provisoire clairement marqué `[TODO: ...]` et me le signaler.
-- Après une modification visible, vérifier le rendu en priorité sur ordinateur, puis sur mobile.
+- Après une modification visible, vérifier le rendu sur ordinateur **et** sur mobile.
 - Commits courts et descriptifs en anglais, à l'impératif (ex. « Add projects section to portfolio »).

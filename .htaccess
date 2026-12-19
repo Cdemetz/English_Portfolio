@@ -32,3 +32,11 @@
   </FilesMatch>
 
 </IfModule>
+
+# Project files that visitors do not need (CLAUDE.md, README.md, .gitignore...):
+# they stay in the repository, but the website answers "403 Forbidden".
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^\.|\.md$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
